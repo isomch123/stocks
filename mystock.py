@@ -22,10 +22,13 @@ import baostock as bs
 # ==================== 初始化 ====================
 os.makedirs("data", exist_ok=True)
 
+# 腾讯云等云平台反向代理可能加路径前缀，通过环境变量适配
 app = dash.Dash(
     __name__,
     external_stylesheets=[dbc.themes.FLATLY, dbc.icons.BOOTSTRAP],
     suppress_callback_exceptions=True,
+    url_base_pathname=os.environ.get("URL_BASE_PATHNAME", "/"),
+    requests_pathname_prefix=os.environ.get("REQUESTS_PATHNAME_PREFIX", "/"),
 )
 server = app.server
 
