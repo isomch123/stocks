@@ -1,7 +1,9 @@
 dash>=2.14.0
 dash-bootstrap-components>=1.5.0
+numpy>=1.24.0
 pandas>=2.0.0
 plotly>=5.17.0
 baostock>=0.8.8
+lxml>=4.9.0
 python-dateutil>=2.8.0
 gunicorn>=21.2.0
