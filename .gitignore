@@ -1,0 +1,9 @@
+data/
+*.csv
+__pycache__/
+.vscode/
+*.pyc
+venv/
+env/
+.DS_Store
+Thumbs.db
