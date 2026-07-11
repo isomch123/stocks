@@ -18,10 +18,9 @@ COPY mystock.py .
 # 创建缓存目录
 RUN mkdir -p data
 
-# CloudBase Run 健康检查默认探测 80 端口，必须绑定 80
-ENV PORT=80
+# CloudBase Run 自动注入 PORT=8080 会覆盖 ENV，健康检查却探测 80 端口
+# 因此 CMD 中直接硬编码 80，不使用 $PORT 变量
 ENV DEBUG=False
-
 EXPOSE 80
 
-CMD gunicorn mystock:server --bind 0.0.0.0:$PORT --timeout 120 --workers 2 --access-logfile - --error-logfile -
+CMD gunicorn mystock:server --bind 0.0.0.0:80 --timeout 120 --workers 2 --access-logfile - --error-logfile -
