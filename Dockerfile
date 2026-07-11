@@ -18,11 +18,10 @@ COPY mystock.py .
 # 创建缓存目录
 RUN mkdir -p data
 
-# 腾讯云云托管默认使用 8080 端口
-ENV PORT=8080
+# CloudBase Run 健康检查默认探测 80 端口，必须绑定 80
+ENV PORT=80
 ENV DEBUG=False
 
-EXPOSE 8080
+EXPOSE 80
 
-# 使用 shell 形式 CMD 以便 $PORT 环境变量被展开
 CMD gunicorn mystock:server --bind 0.0.0.0:$PORT --timeout 120 --workers 2 --access-logfile - --error-logfile -
