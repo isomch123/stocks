@@ -8,13 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# 使用清华镜像加速 pip
-RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-
-# 先安装 numpy/pandas（大包），再装其他依赖（利用 Docker 缓存层）
+# 安装所有 Python 依赖（默认 PyPI 源，腾讯云内网速度很快）
 COPY requirements.txt .
-RUN pip install --no-cache-dir numpy pandas && \
-    pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # 复制应用代码
 COPY mystock.py .
